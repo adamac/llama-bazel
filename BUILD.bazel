@@ -1,0 +1,14 @@
+cc_binary(
+    name = "main",
+    srcs = ["main.cpp"],
+    deps = ["@llama_cpp//:llama_cpp"],
+    linkopts = select({
+        "@platforms//os:macos": [
+            "-framework Accelerate",
+            "-framework Metal",
+            "-framework Foundation",
+            "-framework MetalKit",
+        ],
+        "//conditions:default": [],
+    }),
+)

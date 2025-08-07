@@ -1,0 +1,36 @@
+# Enable Bazel modules (bzlmod)
+common --enable_bzlmod
+
+# Common build options
+build --cxxopt=-std=c++17
+build --host_cxxopt=-std=c++17
+
+# Optimization flags
+build -c opt
+
+# Platform-specific configurations
+build:linux --cxxopt=-march=native
+build:macos --cxxopt=-march=native
+
+# For debugging
+build:debug -c dbg --strip=never
+
+# Foreign CC and toolchain configuration
+build --action_env=PATH
+build --host_action_env=PATH
+
+# Use system installed make/ninja instead of toolchain
+# build --@rules_foreign_cc//foreign_cc/toolchains:make_toolchain=@rules_foreign_cc//toolchains:preinstalled_make_toolchain
+# build --@rules_foreign_cc//foreign_cc/toolchains:ninja_toolchain=@rules_foreign_cc//toolchains:preinstalled_ninja_toolchain
+
+# # Debugging options for foreign_cc (uncomment as needed)
+# build --sandbox_debug                    # Shows sandbox contents
+# build --verbose_failures                 # Detailed failure information
+# build --subcommands                      # Show all commands being executed
+# build --strategy=CppCompile=standalone   # Disable sandboxing for C++ compilation
+
+# # Foreign CC specific debugging
+# build:foreign_debug --define=rules_foreign_cc_framework_toolchain_debug=true
+# build:foreign_debug --sandbox_debug
+# build:foreign_debug --verbose_failures
+# build:foreign_debug --subcommands

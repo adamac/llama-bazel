@@ -1,0 +1,13 @@
+module(name = "llama_bazel", version = "0.1.0")
+
+bazel_dep(name = "rules_foreign_cc", version = "0.12.0")
+bazel_dep(name = "platforms", version = "0.0.11")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+http_archive(
+    name = "llama_cpp",
+    url = "https://github.com/ggerganov/llama.cpp/archive/2721257e3e2c4c944ac8a08221113ee7cb503f1b.tar.gz",
+    integrity = "sha256-+wzQYykLzgfBko6IsHVUgP4KlLaTNBwWa3s8jGoZl94=",
+    strip_prefix = "llama.cpp-2721257e3e2c4c944ac8a08221113ee7cb503f1b",
+    build_file = "llama.BUILD.bazel",
+)

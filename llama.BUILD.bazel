@@ -1,0 +1,44 @@
+load("@rules_foreign_cc//foreign_cc:defs.bzl", "cmake")
+
+# This filegroup will collect all the source files from the external repository.
+# The `glob` function is used here to get all files.
+filegroup(
+    name = "all_srcs",
+    srcs = glob(["**"]),
+    visibility = ["//visibility:public"],
+)
+
+cmake(
+    name = "llama_cpp",
+    # Match llama.cpp's recommended build approach
+    build_args = [
+        "--config", "Release",
+        "--parallel", "8",
+        "-v",  # Verbose to see what's happening
+    ],
+    cache_entries = {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_VERBOSE_MAKEFILE": "ON",
+        # llama.cpp specific options
+        "LLAMA_BUILD_TESTS": "OFF",
+        "LLAMA_BUILD_EXAMPLES": "OFF", 
+        "LLAMA_BUILD_SERVER": "OFF",
+        "BUILD_SHARED_LIBS": "OFF",  # Force static libs
+        "CMAKE_POSITION_INDEPENDENT_CODE": "ON",
+    },
+    lib_source = ":all_srcs",
+    # Try different possible library outputs
+    # We'll start with just one and see what error we get
+    out_static_libs = [
+        "libllama.a",
+        "libggml.a",
+        "libggml-base.a",
+        "libggml-cpu.a",
+        "libggml-blas.a",
+        "libggml-metal.a",
+        "libmtmd.a"
+    ],
+    # Force rebuild for debugging
+#    tags = ["no-cache"],
+    visibility = ["//visibility:public"],
+)
